@@ -4,166 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aidez MacGyver à s'échapper</title>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      background: #0d0d1a;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
-      font-family: 'Segoe UI', Arial, sans-serif;
-      color: #e0e0e0;
-      user-select: none;
-    }
-
-    h1 {
-      font-size: 1.3rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: #f0c040;
-      margin-bottom: 8px;
-    }
-
-    /* HUD */
-    #hud {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 600px;
-      padding: 6px 10px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid #333;
-      border-bottom: none;
-      border-radius: 6px 6px 0 0;
-    }
-
-    #hud span { font-size: 0.8rem; color: #aaa; }
-
-    .hud-items { display: flex; gap: 14px; }
-
-    .hud-item {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 0.75rem;
-      color: #888;
-      transition: color 0.3s;
-    }
-
-    .hud-item img {
-      width: 26px;
-      height: 26px;
-      filter: grayscale(1) brightness(0.4);
-      transition: filter 0.3s;
-    }
-
-    .hud-item.found { color: #7eff7e; }
-    .hud-item.found img { filter: none; }
-
-    /* Game wrapper */
-    #game-wrap {
-      position: relative;
-      width: 600px;
-      height: 600px;
-      border: 2px solid #333;
-      border-radius: 0 0 6px 6px;
-      overflow: hidden;
-    }
-
-    canvas { display: block; }
-
-    /* Overlays */
-    .overlay {
-      position: absolute;
-      inset: 0;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-end;
-      padding-bottom: 30px;
-    }
-    .overlay.active { display: flex; }
-
-    .overlay-bg {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .overlay-btns {
-      position: relative;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 220px;
-    }
-
-    .btn {
-      background: rgba(10, 30, 70, 0.85);
-      color: #f0c040;
-      border: 2px solid #f0c040;
-      padding: 10px 0;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      border-radius: 4px;
-      letter-spacing: 1px;
-      transition: background 0.15s, color 0.15s;
-      text-align: center;
-    }
-    .btn:hover { background: #f0c040; color: #0d0d1a; }
-
-    /* D-pad controls */
-    #dpad {
-      display: grid;
-      grid-template-areas:
-        ". up ."
-        "left . right"
-        ". down .";
-      gap: 4px;
-      margin-top: 12px;
-    }
-
-    .dpad-btn {
-      width: 44px;
-      height: 44px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid #444;
-      border-radius: 6px;
-      color: #ccc;
-      font-size: 1.2rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background 0.1s;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .dpad-btn:active { background: rgba(255,255,255,0.25); }
-
-    #dpad-up    { grid-area: up; }
-    #dpad-left  { grid-area: left; }
-    #dpad-right { grid-area: right; }
-    #dpad-down  { grid-area: down; }
-
-    #hint {
-      margin-top: 8px;
-      font-size: 0.7rem;
-      color: #555;
-      text-align: center;
-    }
-  </style>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
   <h1>Aidez MacGyver à s'échapper</h1>
 
+  <!-- HUD : objets collectés -->
   <div id="hud">
     <span id="level-label">Choisissez un niveau</span>
     <div class="hud-items">
@@ -171,7 +18,7 @@
         <img src="pictures/aiguille.png" alt="Aiguille"> Aiguille
       </div>
       <div class="hud-item" id="item-ether">
-        <img src="pictures/ether.png" alt="Ether"> Éther
+        <img src="pictures/ether.png" alt="Éther"> Éther
       </div>
       <div class="hud-item" id="item-syringe">
         <img src="pictures/seringue.png" alt="Seringue"> Seringue
@@ -179,10 +26,11 @@
     </div>
   </div>
 
+  <!-- Zone de jeu -->
   <div id="game-wrap">
     <canvas id="canvas" width="600" height="600"></canvas>
 
-    <!-- Menu -->
+    <!-- Écran d'accueil -->
     <div class="overlay active" id="menu-screen">
       <img class="overlay-bg" src="pictures/accueil.jpg" alt="Accueil">
       <div class="overlay-btns">
@@ -192,7 +40,7 @@
       </div>
     </div>
 
-    <!-- End screen -->
+    <!-- Écran de fin (victoire / défaite) -->
     <div class="overlay" id="end-screen">
       <img class="overlay-bg" id="end-img" src="" alt="">
       <div class="overlay-btns">
@@ -202,261 +50,21 @@
     </div>
   </div>
 
-  <!-- D-pad for mobile -->
+  <!-- D-pad tactile -->
   <div id="dpad">
-    <button class="dpad-btn" id="dpad-up"    onclick="move(-1,0)">▲</button>
-    <button class="dpad-btn" id="dpad-left"  onclick="move(0,-1)">◀</button>
-    <button class="dpad-btn" id="dpad-right" onclick="move(0,1)">▶</button>
-    <button class="dpad-btn" id="dpad-down"  onclick="move(1,0)">▼</button>
+    <button class="dpad-btn" id="dpad-up"    onclick="move(-1, 0)">▲</button>
+    <button class="dpad-btn" id="dpad-left"  onclick="move(0, -1)">◀</button>
+    <button class="dpad-btn" id="dpad-right" onclick="move(0,  1)">▶</button>
+    <button class="dpad-btn" id="dpad-down"  onclick="move(1,  0)">▼</button>
   </div>
 
   <p id="hint">Flèches du clavier · F1 Facile · F2 Intermédiaire · F3 Difficile</p>
 
-<script>
-// ── Maze data ──────────────────────────────────────────────────────────────
-const MAZES = {
-  easy: [
-    "SFFFFFFWFFFFFFF",
-    "WWWWWWFFFWWWWWF",
-    "FFFFFFFWFFFFFWF",
-    "FWWWWWFFFWWWFWW",
-    "FFFWWWWWFFFFFFF",
-    "WWFFFWWWWWFWWWF",
-    "FFFWFWWWFFFWWWF",
-    "FWFWFFFWFWFWWFF",
-    "WWFFWWFWFWFFWFW",
-    "FFFFFWFFFWWFFFF",
-    "WWFWWWWFWWWWWFW",
-    "FFFWWFFFWFFFFFW",
-    "FWWWWFWFFFWWWWW",
-    "WFFWFFWWWFFWWWW",
-    "GFFFFWWWFFWWWWW",
-  ],
-  intermediate: [
-    "SFFFFFFWFFFFFFF",
-    "WWWWWWFFFWWWWWF",
-    "FFFFFFFWFFFFFWF",
-    "FWWWWWFFFWWWFWW",
-    "FFFWWWWWFFFFFFF",
-    "WWFFFWWWWWFWWWF",
-    "FFFWFWWWFFFWWWF",
-    "FWFWFFFWFWFWWFF",
-    "WWFFWWFWFWFFWFW",
-    "FFFFFWFFFWWFFFF",
-    "WWFWWWWFWWWWWFW",
-    "FFFWWFFFWWWWWWW",
-    "FWWWWFWFFFWWWWW",
-    "WFFWFFWWWWWWWWW",
-    "GFFFFWWWWWWWWWW",
-  ],
-  difficult: [
-    "SFFFFFFWFWWWWWW",
-    "WWWWWWFFFWWWWWW",
-    "FFFFFFFWFFFFFWW",
-    "FWWWWWFFFWWWFWW",
-    "FFFWWWWWFFFFFWW",
-    "WWFFFWWWWWFWWWW",
-    "FFFWFWWWFFFWWWW",
-    "FWFWFFFWFWFWWWW",
-    "WWFFWWFWFWFFWWW",
-    "FFFFFWFFFWWWWWW",
-    "WWFWWWWFWWWWWWW",
-    "FFFWWFFFWWWWWWW",
-    "FWWWWFWWWWWWWWW",
-    "WFFWFFWWWWWWWWW",
-    "GFFFFWWWWWWWWWW",
-  ],
-};
+  <!-- Scripts chargés dans l'ordre des dépendances -->
+  <script src="js/constants.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
 
-// ── Constants ──────────────────────────────────────────────────────────────
-const CELL = 40;
-const SIZE = 15;
-const W = 'W', F = 'F', S = 'S', G = 'G', N = 'N', E = 'E', P = 'P';
-
-// ── State ──────────────────────────────────────────────────────────────────
-let state = 'menu';   // menu | playing | win | lose
-let level = 'easy';
-let map   = [];
-let hero  = { row: 0, col: 0, n: false, e: false, p: false };
-
-// ── Canvas ─────────────────────────────────────────────────────────────────
-const canvas = document.getElementById('canvas');
-const ctx    = canvas.getContext('2d');
-
-// ── Images ─────────────────────────────────────────────────────────────────
-const IMG = {};
-const SRC = {
-  wall:     'pictures/Mur.png',
-  free:     'pictures/libre.png',
-  start:    'pictures/arriver.png',
-  guardian: 'pictures/gardien.png',
-  needle:   'pictures/aiguille.png',
-  ether:    'pictures/ether.png',
-  syringe:  'pictures/seringue.png',
-  hero:     'pictures/macgyver.png',
-  win:      'pictures/gagnez.jpg',
-  dead:     'pictures/mort.png',
-  home:     'pictures/accueil.jpg',
-};
-
-let loaded = 0;
-const total = Object.keys(SRC).length;
-
-function loadImages(cb) {
-  for (const [k, src] of Object.entries(SRC)) {
-    const img = new Image();
-    img.src = src;
-    img.onload = img.onerror = () => { IMG[k] = img; if (++loaded === total) cb(); };
-  }
-}
-
-// ── Map helpers ────────────────────────────────────────────────────────────
-function buildMap(lvl) {
-  return MAZES[lvl].map(r => r.split(''));
-}
-
-function placeItems(grid) {
-  for (const ch of [N, E, P]) {
-    let placed = false;
-    while (!placed) {
-      const r = Math.floor(Math.random() * SIZE);
-      const c = Math.floor(Math.random() * SIZE);
-      if (grid[r][c] === F) { grid[r][c] = ch; placed = true; }
-    }
-  }
-}
-
-function startPos(grid) {
-  for (let r = 0; r < SIZE; r++)
-    for (let c = 0; c < SIZE; c++)
-      if (grid[r][c] === S) return { row: r, col: c };
-  return { row: 0, col: 0 };
-}
-
-// ── Game flow ──────────────────────────────────────────────────────────────
-function startGame(lvl) {
-  level = lvl;
-  map   = buildMap(lvl);
-  placeItems(map);
-  const p = startPos(map);
-  hero  = { row: p.row, col: p.col, n: false, e: false, p: false };
-  state = 'playing';
-  document.getElementById('menu-screen').classList.remove('active');
-  document.getElementById('end-screen').classList.remove('active');
-  document.getElementById('level-label').textContent =
-    lvl === 'easy' ? 'Facile' : lvl === 'intermediate' ? 'Intermédiaire' : 'Difficile';
-  updateHUD();
-  render();
-}
-
-function restartLevel() { startGame(level); }
-
-function showMenu() {
-  state = 'menu';
-  document.getElementById('menu-screen').classList.add('active');
-  document.getElementById('end-screen').classList.remove('active');
-  document.getElementById('level-label').textContent = 'Choisissez un niveau';
-  updateHUD();
-}
-
-// ── HUD ────────────────────────────────────────────────────────────────────
-function updateHUD() {
-  document.getElementById('item-needle').classList.toggle('found', hero.n);
-  document.getElementById('item-ether').classList.toggle('found',  hero.e);
-  document.getElementById('item-syringe').classList.toggle('found', hero.p);
-}
-
-// ── Movement ───────────────────────────────────────────────────────────────
-function move(dr, dc) {
-  if (state !== 'playing') return;
-  const nr = hero.row + dr;
-  const nc = hero.col + dc;
-  if (nr < 0 || nr >= SIZE || nc < 0 || nc >= SIZE) return;
-  if (map[nr][nc] === W) return;
-
-  hero.row = nr;
-  hero.col = nc;
-
-  const cell = map[nr][nc];
-  if      (cell === N) { map[nr][nc] = F; hero.n = true; }
-  else if (cell === E) { map[nr][nc] = F; hero.e = true; }
-  else if (cell === P) { map[nr][nc] = F; hero.p = true; }
-  else if (cell === G) {
-    state = hero.n && hero.e && hero.p ? 'win' : 'lose';
-    endGame();
-  }
-
-  updateHUD();
-  render();
-}
-
-// ── End game ───────────────────────────────────────────────────────────────
-function endGame() {
-  render();
-  const screen = document.getElementById('end-screen');
-  document.getElementById('end-img').src =
-    state === 'win' ? 'pictures/gagnez.jpg' : 'pictures/mort.png';
-  screen.classList.add('active');
-}
-
-// ── Render ─────────────────────────────────────────────────────────────────
-function drawTile(img, col, row) {
-  ctx.drawImage(img, col * CELL, row * CELL, CELL, CELL);
-}
-
-function render() {
-  ctx.clearRect(0, 0, 600, 600);
-  if (state === 'menu') return;
-
-  for (let r = 0; r < SIZE; r++) {
-    for (let c = 0; c < SIZE; c++) {
-      const ch = map[r][c];
-      if      (ch === W) { drawTile(IMG.wall, c, r); }
-      else if (ch === G) { drawTile(IMG.free, c, r); drawTile(IMG.guardian, c, r); }
-      else if (ch === S) { drawTile(IMG.start, c, r); }
-      else if (ch === N) { drawTile(IMG.free, c, r); drawTile(IMG.needle, c, r); }
-      else if (ch === E) { drawTile(IMG.free, c, r); drawTile(IMG.ether, c, r); }
-      else if (ch === P) { drawTile(IMG.free, c, r); drawTile(IMG.syringe, c, r); }
-      else               { drawTile(IMG.free, c, r); }
-    }
-  }
-  drawTile(IMG.hero, hero.col, hero.row);
-}
-
-// ── Keyboard ───────────────────────────────────────────────────────────────
-document.addEventListener('keydown', e => {
-  switch (e.key) {
-    case 'ArrowUp':    e.preventDefault(); move(-1,  0); break;
-    case 'ArrowDown':  e.preventDefault(); move( 1,  0); break;
-    case 'ArrowLeft':  e.preventDefault(); move( 0, -1); break;
-    case 'ArrowRight': e.preventDefault(); move( 0,  1); break;
-    case 'F1': e.preventDefault();
-      if (state === 'menu') startGame('easy'); else restartLevel(); break;
-    case 'F2': e.preventDefault();
-      if (state === 'menu') startGame('intermediate'); else showMenu(); break;
-    case 'F3': e.preventDefault();
-      if (state === 'menu') startGame('difficult'); break;
-  }
-});
-
-// ── Swipe support ─────────────────────────────────────────────────────────
-let touchX = 0, touchY = 0;
-canvas.addEventListener('touchstart', e => {
-  touchX = e.touches[0].clientX;
-  touchY = e.touches[0].clientY;
-}, { passive: true });
-canvas.addEventListener('touchend', e => {
-  const dx = e.changedTouches[0].clientX - touchX;
-  const dy = e.changedTouches[0].clientY - touchY;
-  if (Math.abs(dx) < 10 && Math.abs(dy) < 10) return;
-  if (Math.abs(dx) > Math.abs(dy)) move(0, dx > 0 ? 1 : -1);
-  else                              move(dy > 0 ? 1 : -1, 0);
-}, { passive: true });
-
-// ── Boot ───────────────────────────────────────────────────────────────────
-loadImages(() => {
-  ctx.drawImage(IMG.home, 0, 0, 600, 600);
-});
-</script>
 </body>
 </html>

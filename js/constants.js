@@ -1,0 +1,67 @@
+// ── Grid constants ─────────────────────────────────────────────────────────
+const CELL = 40;
+const SIZE = 15;
+
+// Tile characters
+const TILE_WALL     = 'W';
+const TILE_FREE     = 'F';
+const TILE_START    = 'S';
+const TILE_GUARDIAN = 'G';
+const TILE_NEEDLE   = 'N';
+const TILE_ETHER    = 'E';
+const TILE_SYRINGE  = 'P';
+
+// ── Maze data ──────────────────────────────────────────────────────────────
+const MAZES = {
+  easy: [
+    "SFFFFFFWFFFFFFF",
+    "WWWWWWFFFWWWWWF",
+    "FFFFFFFWFFFFFWF",
+    "FWWWWWFFFWWWFWW",
+    "FFFWWWWWFFFFFFF",
+    "WWFFFWWWWWFWWWF",
+    "FFFWFWWWFFFWWWF",
+    "FWFWFFFWFWFWWFF",
+    "WWFFWWFWFWFFWFW",
+    "FFFFFWFFFWWFFFF",
+    "WWFWWWWFWWWWWFW",
+    "FFFWWFFFWFFFFFW",
+    "FWWWWFWFFFWWWWW",
+    "WFFWFFWWWFFWWWW",
+    "GFFFFWWWFFWWWWW",
+  ],
+  intermediate: [
+    "SFFFFFFWFFFFFFF",
+    "WWWWWWFFFWWWWWF",
+    "FFFFFFFWFFFFFWF",
+    "FWWWWWFFFWWWFWW",
+    "FFFWWWWWFFFFFFF",
+    "WWFFFWWWWWFWWWF",
+    "FFFWFWWWFFFWWWF",
+    "FWFWFFFWFWFWWFF",
+    "WWFFWWFWFWFFWFW",
+    "FFFFFWFFFWWFFFF",
+    "WWFWWWWFWWWWWFW",
+    "FFFWWFFFWWWWWWW",
+    "FWWWWFWFFFWWWWW",
+    "WFFWFFWWWWWWWWW",
+    "GFFFFWWWWWWWWWW",
+  ],
+  difficult: [
+    "SFFFFFFWFWWWWWW",
+    "WWWWWWFFFWWWWWW",
+    "FFFFFFFWFFFFFWW",
+    "FWWWWWFFFWWWFWW",
+    "FFFWWWWWFFFFFWW",
+    "WWFFFWWWWWFWWWW",
+    "FFFWFWWWFFFWWWW",
+    "FWFWFFFWFWFWWWW",
+    "WWFFWWFWFWFFWWW",
+    "FFFFFWFFFWWWWWW",
+    "WWFWWWWFWWWWWWW",
+    "FFFWWFFFWWWWWWW",
+    "FWWWWFWWWWWWWWW",
+    "WFFWFFWWWWWWWWW",
+    "GFFFFWWWWWWWWWW",
+  ],
+};
